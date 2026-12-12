@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b14">
+<title>VoiceForge — Alterador de Voz ao Vivo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>🎙️ VoiceForge</h1>
+  <p>Mais de 200 vozes ao vivo para jogar com os amigos</p>
+</header>
+
+<main>
+  <section class="card" id="mic-card">
+    <button id="mic-btn" class="big-btn">🎤 Ativar microfone</button>
+    <p class="hint">Use fone de ouvido para não dar eco/microfonia.</p>
+    <div class="row">
+      <label class="switch-row">
+        <input type="checkbox" id="monitor" checked>
+        <span>Ouvir minha voz alterada</span>
+      </label>
+      <button id="rec-btn" class="small-btn" disabled>⏺ Gravar</button>
+    </div>
+    <div id="rec-area"></div>
+    <div class="meter"><div id="meter-fill"></div></div>
+  </section>
+
+  <section class="card featured">
+    <h2>⭐ Destaque</h2>
+    <button class="preset featured-preset" data-featured="narrador-sombrio">
+      <strong>Narrador Sombrio</strong>
+      <span>Voz calma, grave e fria, estilo narrador de série policial — monólogo interno incluído.</span>
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>🎚️ Ajuste fino</h2>
+    <label>Tom (grave ↔ agudo) <span id="pitch-val">0</span>
+      <input type="range" id="pitch" min="-12" max="12" step="0.5" value="0">
+    </label>
+    <label>Eco <span id="echo-val">0</span>
+      <input type="range" id="echo" min="0" max="0.8" step="0.05" value="0">
+    </label>
+    <label>Distorção <span id="dist-val">0</span>
+      <input type="range" id="dist" min="0" max="1" step="0.05" value="0">
+    </label>
+    <label>Brilho (abafado ↔ cristalino) <span id="bright-val">8000</span>
+      <input type="range" id="bright" min="400" max="12000" step="100" value="8000">
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>👥 Sala de voz com amigos</h2>
+    <p class="hint">Crie uma sala e passe o código. Quem entrar ouve sua voz já alterada — perfeito para jogar junto com a call do jogo desligada.</p>
+    <div class="row">
+      <button id="create-room" class="small-btn">Criar sala</button>
+      <input id="room-code" placeholder="Código da sala" maxlength="12" autocapitalize="characters">
+      <button id="join-room" class="small-btn">Entrar</button>
+    </div>
+    <p id="room-status" class="hint"></p>
+    <div id="remote-audios"></div>
+  </section>
+
+  <section class="card">
+    <h2>🎭 Vozes <span id="preset-count"></span></h2>
+    <input id="search" type="search" placeholder="Buscar voz... ex: robô, anime, vilão">
+    <div id="categories" class="chips"></div>
+    <div id="presets" class="grid"></div>
+  </section>
+
+  <footer>
+    <p>VoiceForge é um projeto aberto. As vozes são efeitos originais inspirados em estilos de anime, séries, filmes e desenhos — não são cópias de vozes de personagens ou atores.</p>
+    <p>No Android, nenhum app comum consegue alterar a voz dentro da call de outro jogo (limite do sistema). Use a sala de voz do VoiceForge junto com o jogo.</p>
+  </footer>
+</main>
+
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
