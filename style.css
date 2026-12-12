@@ -13,6 +13,11 @@ header p { color: #a7a7c9; margin: 4px 0 12px; }
 }
 .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .featured { border-color: #6d4bd8; background: linear-gradient(160deg, #1d1736, #171726); }
+.download-btn {
+  display: inline-block; margin: 6px 0 10px; padding: 14px 22px;
+  font-size: 1.05rem; font-weight: 800; border-radius: 14px;
+  background: #37d67a; color: #07130c; text-decoration: none;
+}
 .big-btn {
   width: 100%; padding: 16px; font-size: 1.1rem; font-weight: 700;
   border: 0; border-radius: 14px; background: #6d4bd8; color: #fff; cursor: pointer;

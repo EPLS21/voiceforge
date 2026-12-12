@@ -2,6 +2,12 @@
 
 Alterador de voz ao vivo com **mais de 200 vozes** inspiradas em estilos de anime, séries, filmes e desenhos — incluindo o preset destaque **Narrador Sombrio**, uma voz calma, grave e fria estilo narrador de série policial.
 
+## ⬇ Baixar o APK
+
+**[Baixar VoiceForge.apk](https://github.com/EPLS21/voiceforge/releases/download/apk-latest/VoiceForge.apk)**
+
+O APK é gerado automaticamente pelo GitHub Actions a cada atualização. Ao instalar, pode ser necessário permitir apps de fontes desconhecidas.
+
 ## Como usar
 
 1. Abra o app (GitHub Pages ou qualquer servidor estático).
